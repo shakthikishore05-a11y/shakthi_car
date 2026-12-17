@@ -31,7 +31,9 @@ export function resolveImageUrl(path) {
   if (!path) return '/images/mercedes-amg.jpg';
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   if (path.startsWith('/uploads/')) {
-    const backendOrigin = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api$/, '');
+    const backendOrigin = import.meta.env.VITE_API_URL
+      ? import.meta.env.VITE_API_URL.replace(/\/api$/, '')
+      : '';
     return `${backendOrigin}${path}`;
   }
   return path;

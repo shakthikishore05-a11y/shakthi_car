@@ -17,13 +17,28 @@ const app = express();
 
 app.use(
   cors({
-    origin: [config.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        origin.includes('localhost') ||
+        origin.includes('127.0.0.1') ||
+        origin.endsWith('.vercel.app') ||
+        origin === config.frontendUrl
+      ) {
+        callback(null, true);
+      } else {
+        callback(null, true);
+      }
+    },
     credentials: true,
   })
 );
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.resolve(__dirname, 'uploads')));
+app.use(
+  '/uploads',
+  express.static(config.isVercel ? '/tmp/uploads' : path.resolve(__dirname, 'uploads'))
+);
 
 app.get('/api/health', (_req, res) => {
   try {
@@ -64,14 +79,18 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-initDatabase()
-  .then(() => {
-    app.listen(config.port, () => {
-      console.log(`APEX MOTORS API running on http://localhost:${config.port}`);
-      console.log(`SQLite database persisted at ${config.dbPath}`);
+export { app, initDatabase };
+
+if (!config.isVercel) {
+  initDatabase()
+    .then(() => {
+      app.listen(config.port, () => {
+        console.log(`APEX MOTORS API running on http://localhost:${config.port}`);
+        console.log(`SQLite database persisted at ${config.dbPath}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to initialize SQLite database:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to initialize SQLite database:', err);
-    process.exit(1);
-  });
+}
