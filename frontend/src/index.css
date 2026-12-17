@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --apex-black: #09090b;
+    --apex-surface: #121216;
+    --apex-card: #18181d;
+    --apex-red: #d91e2a;
+    --apex-red-hover: #f02835;
+    --apex-white: #ffffff;
+    --apex-muted: #a1a1aa;
+    --apex-border: rgba(255, 255, 255, 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--apex-black);
+    color: var(--apex-white);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d91e2a;
+}
+
+/* Luxury surface utility animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 30, 42, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px 2px rgba(217, 30, 42, 0.55);
+  }
+}
+
+.pulse-red-glow {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+/* Custom range slider for EMI calculator */
+input[type='range'].apex-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #27272a;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].apex-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d91e2a;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].apex-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #f02835;
+}
